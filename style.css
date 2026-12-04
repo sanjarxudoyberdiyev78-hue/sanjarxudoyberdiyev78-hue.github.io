@@ -60,8 +60,12 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 68px;
+  gap: 16px;
+  min-height: 68px;
 }
+
+/* Menyudagi havola bosilganda bo'lim sarlavhasi menyu ostida qolib ketmasin */
+section[id] { scroll-margin-top: 68px; }
 
 .logo {
   display: flex;
@@ -84,14 +88,22 @@ body {
   padding: 2px 10px;
 }
 
+nav { display: flex; gap: 24px; }
+
 nav a {
   font-size: 14px;
   color: var(--matn);
   text-decoration: none;
-  margin-left: 28px;
+  white-space: nowrap;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
 }
 
 nav a:hover { color: var(--asosiy); }
+
+/* Hozir ekranda turgan bo'lim havolasi (script.js belgilaydi) */
+nav a.faol { color: var(--asosiy); border-bottom-color: var(--asosiy); }
 
 /* "Yangi" sariq belgisi */
 .yangi {
@@ -268,11 +280,11 @@ h2 {
   border: 1px solid var(--chiziq);
   border-radius: 10px;
   padding: 32px 28px;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .karta:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   box-shadow: 0 8px 24px rgba(138, 58, 18, 0.12);
 }
 
@@ -290,18 +302,97 @@ h2 {
   color: var(--asosiy);
 }
 
-/* Loyiha kartalari ochiq ko'k fonda turadi */
-.loyiha { background: var(--fon); border-color: transparent; }
-
-.teg {
-  display: inline-block;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  color: var(--asosiy);
-  background: var(--karta);
-  padding: 3px 10px;
-  border-radius: 20px;
+/* ===== Ishlarim: tepada rasm, pastda nom va izoh ===== */
+.ish {
+  background: var(--fon);
+  border-color: transparent;
+  padding: 0 0 28px;
+  overflow: hidden;
 }
+
+.ish h3, .ish p { padding: 0 24px; }
+
+.rasm-orni {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--chiziq);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.rasm-orni span {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: var(--xira);
+}
+
+.rasm-orni img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== Mijozlar fikri ===== */
+.fikr { display: flex; flex-direction: column; gap: 14px; }
+
+.fikr blockquote {
+  font-size: 17px;
+  font-style: italic;
+  flex: 1;
+}
+
+.fikr figcaption {
+  font-family: "Work Sans", Arial, sans-serif;
+  font-size: 15px;
+  border-top: 1px solid var(--chiziq);
+  padding-top: 14px;
+}
+
+.fikr figcaption span { display: block; color: var(--xira); font-size: 13px; }
+
+/* ===== Savol-javob ===== */
+.tor { max-width: 720px; }
+
+.sj {
+  background: var(--fon);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.sj summary {
+  font-family: "Work Sans", Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  padding: 18px 56px 18px 24px;
+  cursor: pointer;
+  list-style: none;           /* standart uchburchak belgisini olib tashlaymiz */
+  position: relative;
+}
+
+.sj summary::-webkit-details-marker { display: none; }
+
+/* O'ng tomondagi "+" belgisi, ochilganda "−" bo'ladi */
+.sj summary::after {
+  content: "+";
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  color: var(--asosiy);
+}
+
+.sj[open] summary::after { content: "−"; }
+
+.sj summary:hover { color: var(--asosiy); }
+
+.sj p { padding: 0 24px 20px; color: var(--xira); }
+
+.sj a { color: var(--asosiy); }
 
 /* ===== Tugmalar ===== */
 .tugmalar {
@@ -353,9 +444,68 @@ footer {
   .kartalar { grid-template-columns: 1fr; }
 }
 
+/* Menyu sig'masa: havolalar logo ostida alohida qatorga tushadi
+   va barmoq bilan yonga suriladi */
+@media (max-width: 900px) {
+  .menyu .ichki { flex-wrap: wrap; row-gap: 0; padding-top: 10px; }
+  nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;      /* suriladigan chiziq ko'rinmasin */
+    padding: 6px 0 10px;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  section[id] { scroll-margin-top: 118px; }
+}
+
 @media (max-width: 520px) {
   h1 { font-size: 36px; }
   .logo-teg, .mavzu-tugma { display: none; }
-  nav { display: none; }   /* kichik ekranda menyu yashiriladi */
+  .logo { font-size: 16px; }
+  .menyu-tugma { padding: 8px 18px; }
   .tugma { width: 100%; text-align: center; }
+}
+
+/* ===== Yengil jonlanish ===== */
+
+/* 1. Bo'limlar pastdan ko'tarilib chiqadi (script.js "paydo" va "korindi" qo'shadi) */
+.js .paydo {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.js .paydo.korindi { opacity: 1; transform: none; }
+
+/* 3. Savol-javob: javob yumshoq tushib keladi */
+.sj[open] p { animation: ochilish 0.25s ease; }
+
+@keyframes ochilish {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+/* 4. Sahifa ochilganda hero qismi ketma-ket chiqadi */
+.reyting, h1, .haqida, .hero-tugma, .yonalishlar, .rasm-joy {
+  animation: chiqish 0.6s ease backwards;   /* tugmaning hover harakatiga xalal bermaydi */
+}
+
+h1           { animation-delay: 0.1s; }
+.haqida      { animation-delay: 0.2s; }
+.hero-tugma  { animation-delay: 0.3s; }
+.yonalishlar { animation-delay: 0.4s; }
+.rasm-joy    { animation-delay: 0.15s; }
+
+@keyframes chiqish {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+/* "Harakatni kamaytirish" yoqilgan bo'lsa — animatsiyalar o'chadi */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js .paydo { opacity: 1; transform: none; }
 }

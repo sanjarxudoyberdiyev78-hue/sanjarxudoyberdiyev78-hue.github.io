@@ -18,12 +18,15 @@
         Sanjar Xudoyberdiyev <span class="yulduzcha">✦</span>
         <span class="logo-teg">Metodolog</span>
       </a>
+      <!-- Bo'limlarga havolalar. Telefonda logo ostida yonga suriladigan qator bo'ladi. -->
+      <nav>
+        <a href="#">Bosh sahifa</a>
+        <a href="#xizmatlar">Xizmatlar</a>
+        <a href="#ishlarim">Ishlarim <span class="yangi">Yangi</span></a>
+        <a href="#fikrlar">Fikrlar</a>
+        <a href="#savol-javob">Savol-javob</a>
+      </nav>
       <div class="menyu-ong">
-        <nav>
-          <a href="#">Bosh sahifa</a>
-          <a href="#xizmatlar">Xizmatlar</a>
-          <a href="#loyihalar">Loyihalar <span class="yangi">Yangi</span></a>
-        </nav>
         <!-- Kunduzgi / tungi rejimni almashtiruvchi tugma -->
         <button class="mavzu-tugma" id="mavzu-tugma" aria-label="Rejimni almashtirish">🌙</button>
         <a class="menyu-tugma" href="#aloqa">Aloqa</a>
@@ -103,35 +106,93 @@
     </div>
   </section>
 
-  <!-- 3. LOYIHALARIM: o'z loyihalaringiz bilan almashtiring -->
-  <section class="bolim oq" id="loyihalar">
+  <!-- 3. ISHLARIM: har bir kartaga o'z ishingiz rasmi, nomi va izohini yozing.
+       Rasm qo'shish: <div class="rasm-orni"> ichiga <img src="ish1.jpg" alt="..."> qo'ying. -->
+  <section class="bolim oq" id="ishlarim">
     <div class="ichki">
-      <h2>Loyihalarim</h2>
+      <h2>Ishlarim</h2>
       <div class="kartalar">
 
-        <article class="karta loyiha">
-          <span class="teg">Yil</span>
-          <h3>1-loyiha nomi</h3>
-          <p>Bu yerga loyiha haqida 1–2 jumla yozing.</p>
+        <article class="karta ish">
+          <div class="rasm-orni"><span>Rasm o'rni</span></div>
+          <h3>1-ish nomi</h3>
+          <p>Bu yerga ish haqida 1–2 jumla yozing.</p>
         </article>
 
-        <article class="karta loyiha">
-          <span class="teg">Yil</span>
-          <h3>2-loyiha nomi</h3>
-          <p>Bu yerga loyiha haqida 1–2 jumla yozing.</p>
+        <article class="karta ish">
+          <div class="rasm-orni"><span>Rasm o'rni</span></div>
+          <h3>2-ish nomi</h3>
+          <p>Bu yerga ish haqida 1–2 jumla yozing.</p>
         </article>
 
-        <article class="karta loyiha">
-          <span class="teg">Yil</span>
-          <h3>3-loyiha nomi</h3>
-          <p>Bu yerga loyiha haqida 1–2 jumla yozing.</p>
+        <article class="karta ish">
+          <div class="rasm-orni"><span>Rasm o'rni</span></div>
+          <h3>3-ish nomi</h3>
+          <p>Bu yerga ish haqida 1–2 jumla yozing.</p>
         </article>
 
       </div>
     </div>
   </section>
 
-  <!-- 4. ALOQA -->
+  <!-- 4. MIJOZLAR FIKRI: faqat haqiqiy sharhlarni, egasining roziligi bilan yozing -->
+  <section class="bolim" id="fikrlar">
+    <div class="ichki">
+      <h2>Mijozlar fikri</h2>
+      <div class="kartalar">
+
+        <figure class="karta fikr">
+          <span class="yulduzlar">★★★★★</span>
+          <blockquote>Bu yerga sharh matni yoziladi.</blockquote>
+          <figcaption><b>Ism Familiya</b><span>Lavozimi, maktab</span></figcaption>
+        </figure>
+
+        <figure class="karta fikr">
+          <span class="yulduzlar">★★★★★</span>
+          <blockquote>Bu yerga sharh matni yoziladi.</blockquote>
+          <figcaption><b>Ism Familiya</b><span>Lavozimi, maktab</span></figcaption>
+        </figure>
+
+        <figure class="karta fikr">
+          <span class="yulduzlar">★★★★★</span>
+          <blockquote>Bu yerga sharh matni yoziladi.</blockquote>
+          <figcaption><b>Ism Familiya</b><span>Lavozimi, maktab</span></figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SAVOL-JAVOB: savol bosilganda javob ochiladi (JS kerak emas) -->
+  <section class="bolim oq" id="savol-javob">
+    <div class="ichki tor">
+      <h2>Savol-javob</h2>
+
+      <details class="sj">
+        <summary>Ta'lim dasturini tuzish qancha vaqt oladi?</summary>
+        <p>Bu yerga javob yoziladi.</p>
+      </details>
+
+      <details class="sj">
+        <summary>Treninglar qayerda va qanday shaklda o'tkaziladi?</summary>
+        <p>Bu yerga javob yoziladi.</p>
+      </details>
+
+      <details class="sj">
+        <summary>Metodik qo'llanmalarni qayerdan olish mumkin?</summary>
+        <p>Bu yerga javob yoziladi.</p>
+      </details>
+
+      <details class="sj">
+        <summary>Siz bilan qanday bog'lanish mumkin?</summary>
+        <p>Telefon, Telegram yoki Instagram orqali yozing. Barcha ma'lumotlar pastdagi
+          <a href="#aloqa">Aloqa</a> bo'limida.</p>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- 6. ALOQA -->
   <section class="bolim" id="aloqa">
     <div class="ichki markaz">
       <h2>Aloqa</h2>
