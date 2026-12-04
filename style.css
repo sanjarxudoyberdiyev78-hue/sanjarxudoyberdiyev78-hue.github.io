@@ -459,12 +459,48 @@ footer {
   section[id] { scroll-margin-top: 118px; }
 }
 
+/* ===== Telefon ===== */
 @media (max-width: 520px) {
-  h1 { font-size: 36px; }
   .logo-teg, .mavzu-tugma { display: none; }
   .logo { font-size: 16px; }
   .menyu-tugma { padding: 8px 18px; }
-  .tugma { width: 100%; text-align: center; }
+
+  /* Menyu havolalari barmoq bilan bosishga qulay balandlikda (44px) */
+  nav { padding: 0; gap: 22px; }
+  nav a { padding: 12px 0; }
+
+  /* Hero: rasm kichikroq, sarlavha birinchi ekranga sig'adi */
+  .hero { padding: 28px 0 44px; }
+  .hero-ichki { gap: 24px; }
+  .rasm-joy { width: 160px; height: 200px; border-radius: 22px; font-size: 44px; }
+  .reyting { flex-direction: column; gap: 4px; }
+  h1 { font-size: 34px; margin: 12px 0 16px; }
+  .haqida { font-size: 16px; margin-bottom: 26px; }
+  .yonalishlar { margin-top: 32px; }
+  .yonalish-qator { font-size: 16px; gap: 14px 22px; }
+
+  /* Bo'limlar va kartalar ixchamroq */
+  .bolim { padding: 52px 0; }
+  h2 { margin-bottom: 24px; }
+  .kartalar { gap: 16px; }
+  .karta { padding: 24px 20px; }
+  .ish { padding: 0 0 22px; }
+  .ish h3, .ish p { padding: 0 20px; }
+  .sj summary { font-size: 16px; padding: 16px 48px 16px 18px; }
+  .sj summary::after { right: 18px; }
+  .sj p { padding: 0 18px 18px; }
+
+  /* Aloqa tugmalari: bir xil balandlik, matn bitta qatorda */
+  .tugma { width: 100%; text-align: center; font-size: 14px; padding: 13px 12px; }
+}
+
+/* Juda tor telefonlarda "Telegram:" / "Instagram:" so'zi yashiriladi —
+   belgi (✈️ 📸) va manzil qoladi, tugma bitta qatorga sig'adi */
+@media (max-width: 400px) {
+  .yorliq { display: none; }
+  .ichki { padding: 0 16px; }          /* logo va "Aloqa" bitta qatorga sig'adi */
+  .logo { font-size: 15px; gap: 6px; }
+  .menyu-tugma { padding: 8px 16px; }
 }
 
 /* ===== Yengil jonlanish ===== */

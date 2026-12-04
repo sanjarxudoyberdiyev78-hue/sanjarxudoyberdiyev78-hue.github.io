@@ -14,7 +14,7 @@
 
 ## Texnik chegaralar
 - Faqat oddiy HTML, CSS va JavaScript. Kutubxona va framework ishlatilmaydi.
-- Hozirgi fayllar: index.html, style.css, script.js va rasm.jpg. Yangi fayl faqat zarur bo'lsa qo'shiladi.
+- Hozirgi fayllar: index.html, style.css, script.js, rasm.jpg, favicon.svg, apple-touch-icon.png va og-image.png (havola kartasi rasmi, 1200×630). Yangi fayl faqat zarur bo'lsa qo'shiladi.
 - Build bosqichi va npm paketlari kerak emas: sayt to'g'ridan-to'g'ri brauzerda ochiladi.
 
 ## Ish qoidalari
